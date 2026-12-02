@@ -1,38 +1,39 @@
 {
   "name": "datapad",
-  "type": "module",
   "version": "0.0.0",
   "description": "Privacy-friendly analytics for the web",
-  "author": "Matteo Gabriele <m.gabriele.dev@gmail.com>",
-  "license": "MIT",
   "homepage": "https://github.com/MatteoGabriele/datapad#readme",
+  "bugs": {
+    "url": "https://github.com/MatteoGabriele/datapad/issues"
+  },
+  "license": "MIT",
+  "author": "Matteo Gabriele <m.gabriele.dev@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MatteoGabriele/datapad.git"
   },
-  "bugs": {
-    "url": "https://github.com/MatteoGabriele/datapad/issues"
-  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "exports": {
     ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist"
-  ],
   "scripts": {
-    "build": "tsdown",
-    "dev": "tsdown --watch",
-    "test": "vitest",
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
     "typecheck": "tsc --noEmit",
     "release": "bumpp",
-    "prepublishOnly": "pnpm run build"
+    "prepublishOnly": "pnpm run build",
+    "prepare": "vp config",
+    "check": "vp check --fix"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
     "bumpp": "^12.3.0",
-    "tsdown": "^0.23.1",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vite-plus": "catalog:"
   }
 }

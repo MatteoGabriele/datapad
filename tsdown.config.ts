@@ -1,9 +1,9 @@
-import { defineConfig } from 'tsdown'
+import { defineConfig } from "vite-plus/pack";
 
 export default defineConfig({
   dts: {
-    generator: 'tsgo',
+    generator: "tsgo",
   },
   exports: true,
   // ...config options
-})
+});
