@@ -7,6 +7,9 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   pack: tsdownConfig,
+  test: {
+    environment: "happy-dom",
+  },
   fmt: {
     printWidth: 80,
   },
