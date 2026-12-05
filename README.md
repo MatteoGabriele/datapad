@@ -49,7 +49,6 @@ Every event looks like this:
   referrer: "www.google.com",
   device: "desktop",
   timezone: "Europe/Rome",
-  country: "IT",
   timestamp: "2026-12-05T10:00:00.000Z",
 }
 ```
@@ -62,7 +61,6 @@ Every event looks like this:
 | `referrer`  | The site the visitor came from (hostname only), or `null`.    |
 | `device`    | `"mobile"`, `"tablet"` or `"desktop"`, based on screen width. |
 | `timezone`  | The browser timezone.                                         |
-| `country`   | The country code, based on the timezone. `null` if unknown.   |
 | `timestamp` | When the event happened, as an ISO string.                    |
 
 ## Saving data
@@ -74,7 +72,7 @@ const analytics = datapad(async (event) => {
   await supabase.from("events").insert({
     name: event.name,
     path: event.path,
-    country: event.country,
+    timezone: event.timezone,
     data: event.data,
     created_at: event.timestamp,
   });
@@ -106,7 +104,6 @@ create table events (
   referrer text,
   device text not null,
   timezone text not null,
-  country text,
   timestamp timestamptz not null
 );
 
@@ -151,7 +148,7 @@ datapad records what happens on your site, never who did it.
 - No cookies, no storage, no user IDs.
 - Query strings and hashes are removed from paths.
 - Referrers are reduced to the hostname.
-- Country comes from the timezone, not the IP address.
+- Location is only the browser timezone, never the IP address.
 - Nothing is tracked when the browser sends [Global Privacy Control](https://globalprivacycontrol.org) or Do Not Track.
 - Nothing is tracked on the server.
 

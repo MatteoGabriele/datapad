@@ -29,8 +29,7 @@
     "release": "bumpp",
     "prepublishOnly": "pnpm run build",
     "prepare": "vp config",
-    "check": "vp check --fix",
-    "generate:timezones": "vpx ./scripts/generate-timezones.ts"
+    "check": "vp check --fix"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

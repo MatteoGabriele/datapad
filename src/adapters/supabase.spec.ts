@@ -9,7 +9,6 @@ const event: DatapadEvent = {
   referrer: null,
   device: "desktop",
   timezone: "Europe/Rome",
-  country: "IT",
   timestamp: "2026-01-01T10:00:00.000Z",
 };
 

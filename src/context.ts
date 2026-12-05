@@ -1,5 +1,3 @@
-import { COUNTRY_BY_TIMEZONE } from "./timezones";
-
 export type Device = "mobile" | "tablet" | "desktop";
 
 const TABLET_MIN_WIDTH = 768;
@@ -47,12 +45,4 @@ export const getReferrer = (
  */
 export const getTimezone = (): string => {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
-};
-
-/**
- * Turns a timezone into a country code, like "IT".
- * Returns null when the timezone has no country, like "UTC".
- */
-export const getCountry = (timezone: string): string | null => {
-  return COUNTRY_BY_TIMEZONE[timezone] ?? null;
 };

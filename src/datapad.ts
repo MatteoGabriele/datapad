@@ -1,10 +1,4 @@
-import {
-  getCountry,
-  getDevice,
-  getReferrer,
-  getTimezone,
-  type Device,
-} from "./context";
+import { getDevice, getReferrer, getTimezone, type Device } from "./context";
 import { watchNavigation } from "./navigation";
 import { hasOptedOut, isLocalhost } from "./privacy";
 
@@ -17,7 +11,6 @@ export type DatapadEvent = {
   referrer: string | null;
   device: Device;
   timezone: string;
-  country: string | null;
   timestamp: string;
 };
 
@@ -87,7 +80,6 @@ export const datapad = (
 
   const referrer = getReferrer(document.referrer, location.hostname);
   const timezone = getTimezone();
-  const country = getCountry(timezone);
   let lastPageviewPath: string | null = null;
   let isStopped = false;
   let stopWatching = () => {};
@@ -104,7 +96,6 @@ export const datapad = (
       referrer,
       device: getDevice(window.innerWidth),
       timezone,
-      country,
       timestamp: new Date().toISOString(),
     };
 

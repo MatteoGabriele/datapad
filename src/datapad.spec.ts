@@ -65,7 +65,6 @@ describe("datapad", () => {
       referrer: "www.google.com",
       device: "mobile",
       timezone: "America/New_York",
-      country: "US",
       timestamp: "2026-01-01T10:00:00.000Z",
     });
   });
