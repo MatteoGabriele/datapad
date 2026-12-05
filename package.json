@@ -19,6 +19,7 @@
   "exports": {
     ".": "./dist/index.mjs",
     "./adapters/supabase": "./dist/adapters/supabase.mjs",
+    "./debug": "./dist/debug.mjs",
     "./package.json": "./package.json"
   },
   "scripts": {

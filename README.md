@@ -135,6 +135,28 @@ datapad(saveEvent, {
 | `pageviews`      | `true`  | Track page views automatically.           |
 | `trackLocalhost` | `false` | Track on `localhost`, useful for testing. |
 
+## Debugging
+
+During development, wrap your handler with `debug` to see every event in the browser console.
+
+```ts
+import { datapad } from "datapad";
+import { debug } from "datapad/debug";
+
+const saveEvent = supabaseAdapter(supabase);
+
+const analytics = datapad(import.meta.env.DEV ? debug(saveEvent) : saveEvent, {
+  trackLocalhost: true,
+});
+```
+
+- Each event shows up as a group you can open, with the full event inside.
+- After your handler runs, it shows how long it took. Errors are still reported by datapad.
+- Call `debug()` without a handler to only show events, without saving them.
+- On start, it warns you when nothing will be tracked: on localhost without `trackLocalhost`, or when the browser sends Global Privacy Control or Do Not Track.
+
+`debug` is a separate entry, so it stays out of your production bundle.
+
 ## Stop tracking
 
 ```ts
