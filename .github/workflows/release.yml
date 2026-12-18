@@ -69,4 +69,4 @@ jobs:
       - name: Create GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: vp exec changelogithub
+        run: vp exec changelogithub --to "$GITHUB_REF_NAME"
