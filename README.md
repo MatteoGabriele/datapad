@@ -53,15 +53,15 @@ Every event looks like this:
 }
 ```
 
-| Field       | Description                                                   |
-| ----------- | ------------------------------------------------------------- |
-| `name`      | The event name. Page views are called `"pageview"`.           |
-| `data`      | Your own values: strings, numbers or booleans.                |
-| `path`      | The page path, without query string or hash.                  |
-| `referrer`  | The site the visitor came from (hostname only), or `null`.    |
-| `device`    | `"mobile"`, `"tablet"` or `"desktop"`, based on screen width. |
-| `timezone`  | The browser timezone.                                         |
-| `timestamp` | When the event happened, as an ISO string.                    |
+| Field       | Description                                                                  |
+| ----------- | ---------------------------------------------------------------------------- |
+| `name`      | The event name. Page views are called `"pageview"`.                          |
+| `data`      | Your own values: strings, numbers or booleans.                               |
+| `path`      | The page path, without query string or hash.                                 |
+| `referrer`  | The site the visitor came from (hostname only), or `null`.                   |
+| `device`    | `"mobile"`, `"tablet"` or `"desktop"`, based on touch input and screen size. |
+| `timezone`  | The browser timezone.                                                        |
+| `timestamp` | When the event happened, as an ISO string.                                   |
 
 ## Saving data
 

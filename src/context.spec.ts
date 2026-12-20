@@ -2,11 +2,41 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { getDevice, getReferrer, getTimezone } from "./context";
 
 describe("getDevice", () => {
-  it("should group screen widths into device types", () => {
-    expect(getDevice(375)).toBe("mobile");
-    expect(getDevice(768)).toBe("tablet");
-    expect(getDevice(1023)).toBe("tablet");
-    expect(getDevice(1024)).toBe("desktop");
+  it("should be desktop when touch is not the main input", () => {
+    expect(
+      getDevice({
+        hasTouchAsMainInput: false,
+        screenWidth: 800,
+        screenHeight: 600,
+      }),
+    ).toBe("desktop");
+  });
+
+  it("should be mobile on a small touch screen, also when rotated", () => {
+    expect(
+      getDevice({
+        hasTouchAsMainInput: true,
+        screenWidth: 390,
+        screenHeight: 844,
+      }),
+    ).toBe("mobile");
+    expect(
+      getDevice({
+        hasTouchAsMainInput: true,
+        screenWidth: 844,
+        screenHeight: 390,
+      }),
+    ).toBe("mobile");
+  });
+
+  it("should be tablet on a large touch screen", () => {
+    expect(
+      getDevice({
+        hasTouchAsMainInput: true,
+        screenWidth: 1366,
+        screenHeight: 1024,
+      }),
+    ).toBe("tablet");
   });
 });
 

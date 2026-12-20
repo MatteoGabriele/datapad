@@ -51,7 +51,10 @@ describe("datapad", () => {
     vi.spyOn(document, "referrer", "get").mockReturnValue(
       "https://www.google.com/search?q=datapad",
     );
-    vi.stubGlobal("innerWidth", 400);
+    vi.stubGlobal("matchMedia", () => {
+      return { matches: true };
+    });
+    vi.stubGlobal("screen", { width: 390, height: 844 });
     vi.stubEnv("TZ", "America/New_York");
     const onEvent = vi.fn();
     const analytics = startDatapad(onEvent, { pageviews: false });
@@ -67,6 +70,21 @@ describe("datapad", () => {
       timezone: "America/New_York",
       timestamp: "2026-01-01T10:00:00.000Z",
     });
+  });
+
+  it("should be desktop in a small window on a computer", () => {
+    vi.stubGlobal("matchMedia", () => {
+      return { matches: false };
+    });
+    vi.stubGlobal("innerWidth", 800);
+    const onEvent = vi.fn();
+    const analytics = startDatapad(onEvent, { pageviews: false });
+
+    analytics.track("signup");
+
+    expect(onEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ device: "desktop" }),
+    );
   });
 
   it("should default data to an empty object", () => {

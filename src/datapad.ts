@@ -1,4 +1,10 @@
-import { getDevice, getReferrer, getTimezone, type Device } from "./context";
+import {
+  getDevice,
+  getDeviceSignals,
+  getReferrer,
+  getTimezone,
+  type Device,
+} from "./context";
 import { watchNavigation } from "./navigation";
 import { hasOptedOut, isLocalhost } from "./privacy";
 
@@ -94,7 +100,7 @@ export const datapad = (
       data,
       path: location.pathname,
       referrer,
-      device: getDevice(window.innerWidth),
+      device: getDevice(getDeviceSignals()),
       timezone,
       timestamp: new Date().toISOString(),
     };

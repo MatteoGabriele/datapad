@@ -1,22 +1,43 @@
 export type Device = "mobile" | "tablet" | "desktop";
 
-const TABLET_MIN_WIDTH = 768;
-const DESKTOP_MIN_WIDTH = 1024;
+export type DeviceSignals = {
+  hasTouchAsMainInput: boolean;
+  screenWidth: number;
+  screenHeight: number;
+};
+
+const TABLET_MIN_SCREEN_SIZE = 600;
 
 /**
- * Turns a screen width into a coarse device type.
- * The exact width is never kept.
+ * Turns the main input type and the screen size into a coarse device type.
+ * A device with a mouse or trackpad as main input is always a desktop.
+ * The shortest side of the screen is used, so rotation does not matter.
  */
-export const getDevice = (width: number): Device => {
-  if (width < TABLET_MIN_WIDTH) {
+export const getDevice = (signals: DeviceSignals): Device => {
+  if (!signals.hasTouchAsMainInput) {
+    return "desktop";
+  }
+
+  const shortestSide = Math.min(signals.screenWidth, signals.screenHeight);
+
+  if (shortestSide < TABLET_MIN_SCREEN_SIZE) {
     return "mobile";
   }
 
-  if (width < DESKTOP_MIN_WIDTH) {
-    return "tablet";
-  }
+  return "tablet";
+};
 
-  return "desktop";
+/**
+ * Reads the device signals from the browser.
+ * It uses the screen size, not the window size,
+ * so a small window on a computer is still a desktop.
+ */
+export const getDeviceSignals = (): DeviceSignals => {
+  return {
+    hasTouchAsMainInput: window.matchMedia("(pointer: coarse)").matches,
+    screenWidth: window.screen.width,
+    screenHeight: window.screen.height,
+  };
 };
 
 /**
