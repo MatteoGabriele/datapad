@@ -22,6 +22,10 @@
     "./debug": "./dist/debug.mjs",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "vp pack",
     "dev": "vp pack --watch",
@@ -30,13 +34,29 @@
     "release": "bumpp",
     "prepublishOnly": "pnpm run build",
     "prepare": "vp config",
-    "check": "vp check --fix"
+    "check": "vp check --fix",
+    "commit": "cz"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^26.6.5",
     "bumpp": "^12.3.0",
+    "changelogithub": "^15.0.5",
+    "commitizen": "^6.1.0",
+    "cz-conventional-changelog": "^6.1.3",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
     "vite-plus": "catalog:"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
   }
 }
